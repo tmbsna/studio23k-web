@@ -60,7 +60,7 @@ def head(title, desc, path, extra=None, noindex=False):
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/studio.css?v=10">
+<link rel="stylesheet" href="/assets/studio.css?v=11">
 <script>(function(){{var d=document.documentElement;try{{var s=localStorage.getItem('s23k-tema');if(s)d.dataset.theme=s;if(sessionStorage.getItem('s23k-pre'))d.classList.add('no-pre');sessionStorage.setItem('s23k-pre','1')}}catch(e){{}}}})();</script>
 <script type="application/ld+json">
 {json.dumps(sc if len(sc) > 1 else sc[0], ensure_ascii=False, indent=1)}
@@ -237,7 +237,7 @@ def index():
 
 <section class="deck">
   <div class="hd"><h2 class="rv">Par stvari<br>o nama</h2><p class="rv">Povucite kartice. Brojke su stvarne, bura isto.</p></div>
-  <div class="cards" data-cur="Povuci">
+  <div class="cards" data-cur="Povuci" data-lenis-prevent>
       {cards}
   </div>
 </section>
