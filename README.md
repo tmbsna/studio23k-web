@@ -25,6 +25,9 @@ Studio23k je glavni brend za veće projekte po mjeri. Paket za male firme je **T
 python3 -m http.server 8000
 ```
 
+## Engleska stranica (/en/)
+`/en/` (EU web trgovine za kineske i azijske brendove), `/en/enquiry/` (obrazac, Web3Forms) i `/en/enquiry/thanks/` generira isti `izvor/build.py`. Cijene u `EN_PRICES`. HR naslovna i EN stranica imaju hreflang, a u zaglavlju je prekidač HR / EN.
+
 ## Izmjene stranica
 Naslovna, /radovi/ i /tmbingo/ generiraju se iz `izvor/build.py` (zajedničko zaglavlje i podnožje): `python3 izvor/build.py .`
 
