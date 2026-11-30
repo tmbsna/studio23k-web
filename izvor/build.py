@@ -69,7 +69,7 @@ def head(title, desc, path, extra=None, noindex=False):
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/studio.css?v=12">
+<link rel="stylesheet" href="/assets/studio.css?v=13">
 <script>(function(){{var d=document.documentElement;try{{var s=localStorage.getItem('s23k-tema');if(s)d.dataset.theme=s;if(sessionStorage.getItem('s23k-pre'))d.classList.add('no-pre');sessionStorage.setItem('s23k-pre','1')}}catch(e){{}}}})();</script>
 <script type="application/ld+json">
 {json.dumps(sc if len(sc) > 1 else sc[0], ensure_ascii=False, indent=1)}
@@ -142,7 +142,7 @@ def footer(cta=True):
 </div>
 
 <script src="/assets/js/lenis.min.js"></script>
-<script src="/assets/js/studio.js?v=6" defer></script>
+<script src="/assets/js/studio.js?v=7" defer></script>
 </body>
 </html>
 """

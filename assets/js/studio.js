@@ -5,7 +5,8 @@
   var fine = matchMedia('(hover: hover) and (min-width: 901px)').matches;
 
   var lenis = null;
-  if (!reduce && window.Lenis) {
+  /* smooth scroll only with mouse/trackpad; phones keep native touch scrolling */
+  if (!reduce && window.Lenis && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     lenis = new Lenis({ lerp: 0.09 });
     (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
   }
