@@ -37,20 +37,24 @@ SCHEMA_ORG = {
 }
 
 
-def head(title, desc, path, extra=None, noindex=False):
+def head(title, desc, path, extra=None, noindex=False, lang="hr", alt=None):
     url = "https://www.studio23k.eu" + path
     sc = [SCHEMA_ORG] + (extra or [])
+    alts = ""
+    if alt:
+        hr_u, en_u = ("https://www.studio23k.eu" + a for a in alt)
+        alts = f'\n<link rel="alternate" hreflang="hr" href="{hr_u}">\n<link rel="alternate" hreflang="en" href="{en_u}">\n<link rel="alternate" hreflang="x-default" href="{hr_u}">'
     return f"""<!doctype html>
-<html lang="hr">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">{'\n<meta name="robots" content="noindex">' if noindex else ""}
 <meta name="theme-color" content="#f4efe4">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{alts}
 <meta property="og:type" content="website">
-<meta property="og:locale" content="hr_HR">
+<meta property="og:locale" content="{"en_GB" if lang == "en" else "hr_HR"}">
 <meta property="og:site_name" content="Studio23k">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{title}">
@@ -60,7 +64,7 @@ def head(title, desc, path, extra=None, noindex=False):
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/studio.css?v=10">
+<link rel="stylesheet" href="/assets/studio.css?v=11">
 <script>(function(){{var d=document.documentElement;try{{var s=localStorage.getItem('s23k-tema');if(s)d.dataset.theme=s;if(sessionStorage.getItem('s23k-pre'))d.classList.add('no-pre');sessionStorage.setItem('s23k-pre','1')}}catch(e){{}}}})();</script>
 <script type="application/ld+json">
 {json.dumps(sc if len(sc) > 1 else sc[0], ensure_ascii=False, indent=1)}
@@ -80,13 +84,14 @@ def nav(cur):
   <nav aria-label="Glavna navigacija"><ul>{lis}</ul></nav>
   <div class="end">
     <button class="theme" type="button" id="theme" aria-label="Svijetla ili tamna tema" title="Svijetla / tamna tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+    <a class="lang" href="/en/" hreflang="en" lang="en" title="English">EN</a>
     <a class="pill" href="/upit/">Opišite projekt <span class="ar">→</span></a>
     <button class="burger open-menu" type="button" aria-label="Otvori izbornik"><span><i></i><i></i></span></button>
   </div>
 </header>
 <div class="menu" id="menu" aria-hidden="true">
   <div class="row"><a class="logo" href="/" aria-label="Studio23k, naslovna"><span class="lg"></span></a><button class="close" type="button" id="closeMenu">Zatvori</button></div>
-  <nav class="links" aria-label="Izbornik">{links}<a href="/upit/">Upit</a></nav>
+  <nav class="links" aria-label="Izbornik">{links}<a href="/upit/">Upit</a><a href="/en/" lang="en">English</a></nav>
   <div class="row tag"><span>{MAIL}</span><span class="dim">Zadar</span></div>
 </div>
 """
@@ -208,7 +213,7 @@ def index():
     cloud = "".join(f"<span>{k}</span>" for k in KLIJENTI)
     return head("Studio23k · Digitalni studio iz Zadra: web, brend, aplikacije",
                 "Studio23k iz Zadra radi veće projekte: web platforme i trgovine po mjeri, web aplikacije, brend identitet, foto i video. Za male firme tu je TMBingo by Studio23k.",
-                "/", [faq_schema(FAQ)]) + nav("/") + f"""
+                "/", [faq_schema(FAQ)], alt=("/", "/en/")) + nav("/") + f"""
 <main>
 <section class="hero" id="vrh">
   <figure class="float f1" data-float="-0.12"><img src="/assets/radovi/antuntun.jpg" alt="" width="1200" height="900"></figure>
@@ -642,6 +647,237 @@ def hvala():
 """ + footer(False)
 
 
+# ---------- English pages (/en/): EU web stores for brands from China and Asia ----------
+UPIT_EN = f"mailto:{MAIL}?subject=EU%20web%20store%20enquiry"
+NAV_EN = [("/en/#services", "Services"), ("/en/#pricing", "Pricing"), ("/en/#process", "Process"), ("/en/#faq", "FAQ")]
+
+
+def nav_en(cur):
+    lis = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == cur else ""}>{t}</a></li>' for h, t in NAV_EN)
+    links = "".join(f'<a href="{h}">{t}</a>' for h, t in NAV_EN)
+    return f"""<header class="nav">
+  <a class="logo" href="/en/" aria-label="Studio23k, home"><span class="lg"></span></a>
+  <nav aria-label="Main navigation"><ul>{lis}</ul></nav>
+  <div class="end">
+    <button class="theme" type="button" id="theme" aria-label="Light or dark theme" title="Light / dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+    <a class="lang" href="/" hreflang="hr" lang="hr" title="Hrvatski">HR</a>
+    <a class="pill" href="/en/enquiry/">Get a free review <span class="ar">→</span></a>
+    <button class="burger open-menu" type="button" aria-label="Open menu"><span><i></i><i></i></span></button>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="row"><a class="logo" href="/en/" aria-label="Studio23k, home"><span class="lg"></span></a><button class="close" type="button" id="closeMenu">Close</button></div>
+  <nav class="links" aria-label="Menu">{links}<a href="/en/enquiry/">Enquiry</a><a href="/" lang="hr">Hrvatski</a></nav>
+  <div class="row tag"><span>{MAIL}</span><span class="dim">Zadar, Croatia, EU</span></div>
+</div>
+"""
+
+
+def footer_en(cta=True):
+    return (f"""<section class="cta" id="contact">
+  {round_sticker("no meetings · no meetings · ", "✍", "s9", 10)}
+  <h2 class="rv">Ready for<br>Europe? <span class="o">Write ;)</span></h2>
+  <p class="lead rv">No calls, no meetings. Tell us about your brand and your store, and you get a written review and quote by email. Time zones don't matter.</p>
+  <div class="row rv">
+    <a class="mail" href="{UPIT_EN}" data-cur="Write">{MAIL}</a>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="pill o" href="/en/enquiry/">Get a free review <span class="ar">→</span></a></div>
+  </div>
+</section>
+""" if cta else "") + f"""<footer class="ft">
+  <div><span class="tag">Studio</span><p>Studio23k (sole proprietorship)<br>Owner: Tonći Morić<br>{ADRESA}<br>23000 Zadar, Croatia (EU)</p></div>
+  <div><span class="tag">Contact</span><p><a href="mailto:{MAIL}">{MAIL}</a><br><a href="/en/enquiry/">Enquiry form</a></p></div>
+  <div><span class="tag">Pages</span><ul><li><a href="/en/#services">Services</a></li><li><a href="/en/#pricing">Pricing</a></li><li><a href="/en/#faq">FAQ</a></li><li><a href="/" lang="hr">Hrvatski</a></li></ul></div>
+  <div><span class="tag">We work</span><p>In English, in writing.<br>Payments in EUR by bank transfer.</p></div>
+  <p class="big" aria-hidden="true"><span class="lg"></span></p>
+  <div class="bottom"><span>© 2026 Studio23k · Croatian tax ID (OIB) 13393375189 · not registered for VAT</span><span>Boring but important :| <a href="{TMB}/privatnost.html" lang="hr">Privacy</a></span></div>
+</footer>
+
+<script src="/assets/js/lenis.min.js"></script>
+<script src="/assets/js/studio.js?v=5" defer></script>
+</body>
+</html>
+"""
+
+
+EN_PROBLEMS = [
+    ("USD prices, surprise fees", "EU shoppers expect euro prices with VAT included. A dollar price plus VAT and customs at the door means abandoned carts and refused parcels."),
+    ("Missing EU legal pages", "Since 13 December 2024 the EU General Product Safety Regulation (GPSR) requires a named EU responsible person for consumer products. Shops also need a legal notice and the 14-day right of withdrawal."),
+    ("Machine translation", "German or Croatian buyers notice translated-by-software copy in seconds. It costs trust and invites complaints."),
+    ("Small markets left out", "Big agencies cover Germany and France. Croatia, Slovenia, Hungary and the rest of Central Europe are usually skipped, along with their buyers."),
+]
+
+EN_SERVICES = [
+    ("EU store audit", "A written report on what stops EU customers from buying: prices and VAT display, legal notice, GPSR information, returns and withdrawal, cookies, translation quality and speed.", ":)"),
+    ("EU compliance on Shopify", "We fix the gaps: EU legal notice, GPSR data on product pages, 14-day withdrawal and returns, GDPR cookie consent, euro checkout.", ";)"),
+    ("Localisation for Europe", "Your store in German, Croatian, Slovenian, Italian and more, written for people, not by a machine. Euro pricing and local SEO per market.", ":D"),
+    ("New EU web store", "A complete Shopify store for Europe, designed from scratch for your brand. Ready for EU customers, Google and AI assistants.", "B)"),
+    ("Monthly store care", "New products, promotions, translations of new copy and regular checks that your store stays compliant as EU rules change.", "^^"),
+]
+
+EN_PRICES = [
+    ("EU store audit", "€290", "one-off · written report", ["Full EU-readiness check of your store", "Priority list of fixes", "Delivered by email, in English"]),
+    ("EU compliance", "from €690", "one-off · Shopify", ["Legal notice, returns, withdrawal", "GPSR information on products", "Cookie consent and euro checkout"]),
+    ("Language pack", "from €490", "per language", ["Store copy written by people", "Euro prices and local details", "Local SEO for that market"]),
+    ("New EU store", "from €2,490", "one-off · Shopify", ["Design from scratch, approved first", "EU compliance and one extra language", "Tested on phone, tablet and desktop"]),
+    ("Store care", "from €290", "per month", ["New products and promotions", "Translations of new copy", "Compliance checks as rules change"]),
+]
+
+EN_PROCES = [
+    ("You write to us", "Send your store link and the markets you want. Use the form or email, in English."),
+    ("Free short review", "Within a few working days you receive a short written list of the biggest issues, free of charge."),
+    ("Written quote", "Price, scope and timeline in writing. Work starts after a 50% advance payment in EUR."),
+    ("We build, you comment", "You review designs and texts when it suits you and leave comments in writing. The rest is paid before launch."),
+]
+
+EN_FAQ = [
+    ("Why work with a studio inside the EU?", "We know the EU rules from the inside and work with EU shoppers every day. Your store is checked against the rules that apply where your customers live, and our invoices come from an EU business in Croatia."),
+    ("Can you be our EU responsible person under GPSR?", "No. The responsible person must be an EU-based economic operator such as an importer, authorised representative or fulfilment provider. We make sure your store shows that information correctly on every product, and we can point you to the types of providers who offer the service."),
+    ("Do you handle warehousing or shipping?", "No, we focus on the store itself. We do make sure your delivery times, costs, VAT and customs information are shown clearly, so EU buyers are not surprised."),
+    ("Do we need to be on Shopify?", "Shopify is our main platform for EU stores because most brands already use it. If your store runs on another platform, send us the link and we will tell you in writing what is possible."),
+    ("How do we communicate?", "In English, by email and written comments. We never need calls or meetings, so the time difference between China and Europe is not a problem. Every decision stays in writing."),
+    ("How do payments work?", "Prices are in EUR. We work with a 50% advance before the start and the rest before launch, paid by bank transfer. Monthly care is billed monthly in advance."),
+]
+
+
+def en_index():
+    probs = "\n      ".join(f'<li class="rv"><span class="tag">{i:02d}</span><h3>{t}</h3><p>{d}</p><span class="ic" aria-hidden="true">!</span></li>' for i, (t, d) in enumerate(EN_PROBLEMS, 1))
+    svc = "\n      ".join(f'<li class="rv"><span class="tag">{i:02d}</span><h3>{n}</h3><p>{d}</p><span class="ic" aria-hidden="true">{e}</span></li>' for i, (n, d, e) in enumerate(EN_SERVICES, 1))
+    prices = "\n    ".join(f'<article class="pk rv{" hot" if i == 3 else ""}"><span class="tag">{n}</span><p class="pr">{p}<small>{sm}</small></p><ul>{"".join(f"<li>{x}</li>" for x in li)}</ul></article>' for i, (n, p, sm, li) in enumerate(EN_PRICES))
+    steps = "".join(f'<li class="rv"><span class="tag">{i:02d}</span>{emo(EMO_KORACI[i - 1], "big")}<h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(EN_PROCES, 1))
+    work = "\n      ".join(work_item(RAD[k]) for k in ["goveer", "focx", "dizajnpro", "frida"])
+    svc_schema = {"@context": "https://schema.org", "@type": "Service", "name": "EU web stores for brands from China and Asia",
+                  "serviceType": "E-commerce localisation and EU compliance", "url": "https://www.studio23k.eu/en/",
+                  "provider": {"@id": "https://www.studio23k.eu/#studio"}, "areaServed": [{"@type": "Place", "name": "European Union"}, {"@type": "Country", "name": "China"}],
+                  "offers": [{"@type": "Offer", "name": n, "price": p.replace("from ", "").replace("€", "").replace(",", ""), "priceCurrency": "EUR"} for n, p, _, _ in EN_PRICES]}
+    return head("EU web stores for Chinese brands · Studio23k, EU web studio",
+                "Studio23k is a web studio in Croatia (EU) that makes Shopify stores ready for European customers: EU legal pages, GPSR, euro prices with VAT and human translation into German, Croatian and other EU languages.",
+                "/en/", [svc_schema, faq_schema(EN_FAQ)], lang="en", alt=("/", "/en/")) + nav_en("") + f"""
+<main>
+<section class="hero" id="top">
+  <figure class="float f1" data-float="-0.12"><img src="/assets/radovi/goveer.jpg" alt="" width="1200" height="900"></figure>
+  <figure class="float f2" data-float="-0.22"><img src="/assets/radovi/focx.jpg" alt="" width="1200" height="900"></figure>
+  <figure class="float f3" data-float="-0.06"><img src="/assets/radovi/dizajnpro.jpg" alt="" width="1200" height="900"></figure>
+  {round_sticker("made in the eu · made in the eu · ", "EU", "s1")}
+  <div class="stk tape s2" aria-hidden="true">no meetings, just results :P</div>
+  <p class="kick rv">For brands from China and Asia selling to <i>Europe</i> :)</p>
+  <h1><span class="l"><span>Your store, <em>ready</em><span class="o">.</span></span></span><span class="l"><span class="b2">For EU customers.</span></span></h1>
+  <div class="sub">
+    <p>We are a web studio inside the EU, in Croatia. We make your Shopify store feel local to European shoppers: euro prices with VAT, proper EU legal pages, GPSR information and translations written by people.</p>
+    <div class="acts"><a class="pill o" href="/en/enquiry/">Get a free review <span class="ar">→</span></a><a class="pill line" href="#pricing">See pricing</a></div>
+  </div>
+</section>
+
+{marquee(["EU compliance", "GPSR", "Euro prices", "Human translation", "Shopify", "Central Europe"], "o")}
+
+<section class="svc" id="problems">
+  <div class="sec-h"><h2 class="rv">Why EU<br>buyers leave<span class="o">.</span></h2><p class="rv">We see the same four problems on most stores that sell into Europe from outside the EU.</p></div>
+  <ol class="svl">
+      {probs}
+  </ol>
+</section>
+
+<section class="stmt" id="studio">
+  <span class="tag rv">( Studio )</span>
+  <h2 class="rv">An EU studio that knows <span class="hl">European shoppers</span>, because we build stores for them every day.</h2>
+  <div class="ps rv">
+    <p>Studio23k is run by Tonći Morić, a designer and developer with twenty years of experience, based in Zadar, Croatia. We have built web stores and multilingual websites for European businesses for two decades.</p>
+    <p>For you, that means one EU partner who checks your store against EU rules, writes for European buyers and keeps everything in writing, in English.</p>
+  </div>
+</section>
+
+<section class="svc" id="services">
+  <div class="sec-h"><h2 class="rv">What<br>we do<span class="o">.</span></h2><p class="rv">Start with a single audit or hand us the whole store. Every service is quoted in writing first.</p></div>
+  <ol class="svl">
+      {svc}
+  </ol>
+</section>
+
+<section class="pks" id="pricing">
+  <div class="sec-h"><h2 class="rv">Clear<br>pricing<span class="o">.</span></h2><p class="rv">Base prices in EUR. The exact price for your store is in the written quote, before any work starts.</p></div>
+  <div class="pkg">
+    {prices}
+  </div>
+</section>
+
+<section class="steps" id="process">
+  <div class="sec-h"><h2 class="rv">How it works.<br>No meetings.</h2><p class="rv">Everything happens online and in writing, so the time difference between China and Europe doesn't slow anything down.</p></div>
+  <ol>{steps}</ol>
+</section>
+
+<section class="work" id="work">
+  <div class="sec-h"><h2 class="rv">Stores<br>we built<span class="o">.</span></h2><p class="rv">Web stores and websites for European businesses. Click to see them live.</p></div>
+  <ul class="grid2">
+      {work}
+  </ul>
+</section>
+
+<section class="faq" id="faq">
+  <h2 class="rv">Questions<br>we often<br>get</h2>
+  <div class="rv">
+    {faq_html(EN_FAQ)}
+  </div>
+</section>
+</main>
+
+{marquee(["Get a free review", "No meetings"], "", href="/en/enquiry/")}
+""" + footer_en()
+
+
+EN_MARKETS = ["Germany", "Austria", "France", "Italy", "Spain", "Netherlands", "Poland", "Croatia", "Slovenia", "Hungary", "Czechia", "Whole EU"]
+EN_NEEDS = [s[0] for s in EN_SERVICES]
+
+
+def en_enquiry():
+    chk = "".join(f'<label class="chip"><input type="checkbox" name="Service: {n}" value="yes"><span>{n}</span></label>' for n in EN_NEEDS)
+    mk = "".join(f'<label class="chip"><input type="checkbox" name="Market: {m}" value="yes"><span>{m}</span></label>' for m in EN_MARKETS)
+    return head("Free EU store review · Studio23k",
+                "Send your store link and get a free short written review of what stops EU customers from buying. Studio23k, web studio in Croatia (EU).",
+                "/en/enquiry/", [crumbs([("Studio23k", "/en/"), ("Enquiry", "/en/enquiry/")])], lang="en") + nav_en("/en/enquiry/") + f"""
+<main>
+<section class="phead">
+  {round_sticker("no meetings · no meetings · ", "✍", "s6", 8)}
+  <h1>Free EU<br>store review<span class="o">.</span></h1>
+  <p>Send us your store and the markets you want to sell in. You get a short written list of the biggest issues for EU buyers by email, free of charge. Then, if you like, a written quote.</p>
+</section>
+<section class="upit">
+  <form class="fm rv" name="enquiry" method="POST" action="https://api.web3forms.com/submit">
+    <input type="hidden" name="access_key" value="{W3F_KEY}">
+    <input type="hidden" name="subject" value="New EN enquiry (EU store) from studio23k.eu">
+    <input type="hidden" name="from_name" value="Studio23k web (EN)">
+    <input type="hidden" name="redirect" value="https://www.studio23k.eu/en/enquiry/thanks/">
+    <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="two">
+      <label class="f"><span>Your name *</span><input name="name" required autocomplete="name"></label>
+      <label class="f"><span>Email *</span><input type="email" name="email" required autocomplete="email"></label>
+      <label class="f"><span>Company / brand</span><input name="company" autocomplete="organization"></label>
+      <label class="f"><span>Store link *</span><input name="store" required inputmode="url" placeholder="https://"></label>
+    </div>
+    <fieldset><legend>What do you need?</legend><div class="chips">{chk}</div></fieldset>
+    <fieldset><legend>Which markets?</legend><div class="chips">{mk}</div></fieldset>
+    <label class="f"><span>Anything else we should know?</span><textarea name="message" rows="6" placeholder="Your products, how you ship to Europe today, deadlines. Links are welcome."></textarea></label>
+    <div class="send"><button class="pill o" type="submit">Send <span class="ar">→</span></button><p class="dim">We use your details only to reply to this enquiry.</p></div>
+  </form>
+  <aside class="za rv">
+    <span class="tag">Prefer email?</span><p><a class="u" href="{UPIT_EN}">{MAIL}</a></p>
+    <span class="tag" style="margin-top:22px">What happens next</span>
+    <ol class="nx"><li>We look at your store and reply in writing within a few working days.</li><li>You get the free short review with the biggest issues.</li><li>If you want us to fix them, we send a written quote in EUR.</li></ol>
+  </aside>
+</section>
+</main>
+""" + footer_en(False)
+
+
+def en_thanks():
+    return head("Thank you · Studio23k", "Your enquiry has been sent.", "/en/enquiry/thanks/", noindex=True, lang="en") + nav_en("") + f"""
+<main><section class="phead">
+  {round_sticker("thank you · thank you · ", "✓", "s6", 8)}
+  <h1>Thank you <span class="o">:)</span></h1>
+  <p>Your enquiry has arrived. We will look at your store and reply in writing to your email. If you think of anything else, just reply to our email or write to <a class="u" href="mailto:{MAIL}">{MAIL}</a>.</p>
+  <div class="acts" style="margin-top:30px"><a class="pill" href="/en/">Back to the page <span class="ar">→</span></a></div>
+</section></main>
+""" + footer_en(False)
+
+
 def w(p, s):
     p = os.path.join(OUT, p)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -657,4 +893,7 @@ for i, (slug, name, short) in enumerate(USLUGE, 1):
     w(f"usluge/{slug}/index.html", usluga(i, slug, name, short))
 w("upit/index.html", upit())
 w("upit/hvala/index.html", hvala())
+w("en/index.html", en_index())
+w("en/enquiry/index.html", en_enquiry())
+w("en/enquiry/thanks/index.html", en_thanks())
 print("ok")

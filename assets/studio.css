@@ -451,3 +451,20 @@ html.no-pre .pre { display: none; }
 @media (prefers-reduced-motion: reduce) { .hero h1 .l > span, .hero h1 .b2 { animation: none; opacity: 1; transform: none; } }
 .hero h1 em { padding: .02em .14em .16em; line-height: .9; vertical-align: baseline; }
 .fm .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* Jezik (HR / EN) i cjenik na /en/ */
+.nav .lang { font: 600 13px/1 var(--tech); letter-spacing: .08em; padding: 10px 12px; border-radius: 999px; border: 1px solid currentColor; opacity: .8; }
+.nav .lang:hover { opacity: 1; }
+.pks { padding: 0 var(--gx) 130px; }
+.pkg { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.pk { border-radius: var(--r); padding: 26px 22px; background: var(--ink); color: var(--cream); display: grid; grid-template-rows: auto auto 1fr; gap: 18px; }
+.pk.hot { background: var(--orange); color: var(--ink); }
+.pk .pr { font: 700 clamp(32px, 2.6vw, 44px)/.95 var(--mark); letter-spacing: -.03em; }
+.pk .pr small { display: block; font: 500 12px/1.4 var(--tech); letter-spacing: .08em; text-transform: uppercase; margin-top: 10px; opacity: .75; }
+.pk ul { display: grid; gap: 8px; align-self: start; }
+.pk li { display: flex; gap: 8px; font-size: 15px; line-height: 1.35; }
+.pk li::before { content: "✦"; color: var(--orange); }
+.pk.hot li::before { color: var(--ink); }
+:root[data-theme="dark"] .pk:not(.hot) { background: #050e0b; }
+@media (max-width: 1100px) { .pkg { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .pkg { grid-template-columns: 1fr; } .nav .lang { padding: 8px 10px; } }
