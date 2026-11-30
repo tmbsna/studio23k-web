@@ -118,8 +118,8 @@
   });
 })();
 
-/* Obrazac za upit: označi uslugu iz poveznice (?usluga=web-trgovine) */
+/* Enquiry form: preselect the service from the link (?service=web-stores) */
 (function () {
-  var m = /[?&]usluga=([a-z-]+)/.exec(location.search); if (!m) return;
+  var m = /[?&](?:service|usluga)=([a-z-]+)/.exec(location.search); if (!m) return;
   var c = document.querySelector('.fm input[data-slug="' + m[1] + '"]'); if (c) c.checked = true;
 })();
