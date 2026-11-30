@@ -241,7 +241,9 @@ img, video { display: block; max-width: 100%; }
 /* Chat bubble */
 .chat { position: fixed; z-index: 60; right: var(--gx); bottom: 18px; display: grid; justify-items: end; gap: 10px; }
 .chat .win { width: min(320px, calc(100vw - 32px)); background: var(--surface); border-radius: 22px; box-shadow: 0 24px 60px rgba(13,21,18,.25); overflow: hidden; transform-origin: bottom right; transition: transform .35s cubic-bezier(.3,1.4,.5,1), opacity .25s; }
-.chat:not(.open) .win { transform: scale(.6); opacity: 0; pointer-events: none; }
+.chat:not(.open) .win { transform: scale(.6); opacity: 0; pointer-events: none; visibility: hidden; }
+/* the closed chat window keeps its layout box: only the button and the open window take touches */
+.chat { pointer-events: none; } .chat > * { pointer-events: auto; } .chat:not(.open) .win { pointer-events: none; }
 .chat .top { background: var(--deep); color: var(--cream); padding: 14px 18px; display: flex; align-items: center; gap: 10px; }
 .chat .top i { width: 9px; height: 9px; border-radius: 50%; background: #5be38f; box-shadow: 0 0 0 4px rgba(91,227,143,.25); }
 .chat .msgs { padding: 16px; display: grid; gap: 8px; }

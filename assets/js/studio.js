@@ -87,7 +87,7 @@
   if (chat) {
     chat.querySelector('.btn').addEventListener('click', function () { chat.classList.toggle('open'); this.setAttribute('aria-expanded', chat.classList.contains('open')); });
     var seen = false; try { seen = sessionStorage.getItem('s23k-chat') === '1'; } catch (e) {}
-    if (!seen && !reduce) setTimeout(function () { chat.classList.add('open'); try { sessionStorage.setItem('s23k-chat', '1'); } catch (e) {} }, 6000);
+    if (!seen && !reduce && innerWidth > 900) setTimeout(function () { chat.classList.add('open'); try { sessionStorage.setItem('s23k-chat', '1'); } catch (e) {} }, 6000);
   }
 })();
 
