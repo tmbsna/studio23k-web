@@ -1,8 +1,27 @@
-# Cloudflare Pages: stare WordPress adrese na nove stranice (/usluge/ i podstranice postoje, pa ih ne preusmjeravamo)
+# Old Croatian pages: Croatian clients now go to tmbingo.com, studio23k.eu is in English
+/usluge/web-trgovine https://tmbingo.com/izrada-web-trgovine/ 301
+/usluge/web-trgovine/* https://tmbingo.com/izrada-web-trgovine/ 301
+/usluge https://tmbingo.com/projekti-po-mjeri/ 301
+/usluge/* https://tmbingo.com/projekti-po-mjeri/ 301
+/upit/hvala /enquiry/thanks/ 301
+/upit/hvala/* /enquiry/thanks/ 301
+/upit https://tmbingo.com/projekti-po-mjeri/#upit 301
+/upit/* https://tmbingo.com/projekti-po-mjeri/#upit 301
+/radovi /work/ 301
+/radovi/* /work/ 301
+/tmbingo https://tmbingo.com/ 301
+/tmbingo/* https://tmbingo.com/ 301
+/en/enquiry/thanks /enquiry/thanks/ 301
+/en/enquiry/thanks/* /enquiry/thanks/ 301
+/en/enquiry /enquiry/ 301
+/en/enquiry/* /enquiry/ 301
+/en /services/eu-ready-stores/ 301
+/en/* /services/eu-ready-stores/ 301
+# Old WordPress addresses
 /studio /#studio 301
 /studio/* /#studio 301
-/kontakt /upit/ 301
-/kontakt/* /upit/ 301
+/kontakt /enquiry/ 301
+/kontakt/* /enquiry/ 301
 /novosti / 301
 /novosti/* / 301
 /hello-world / 301
